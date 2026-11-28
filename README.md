@@ -26,6 +26,7 @@ docker compose up --build
 API 문서는 http://127.0.0.1:8000/docs 에서 볼 수 있습니다.
 
 센서를 연결하려면 먼저 `/docs`에서 `POST /farm`, `POST /device`로 농장과 장비를 등록한 뒤, 아두이노를 꽂고 실행합니다.
+아두이노 코드는 `arduino/smartfarm_ino/`에 있습니다. DHT11 데이터 핀은 2번입니다.
 
 ```
 python -m venv venv
@@ -43,6 +44,7 @@ mosquitto_pub -h localhost -t farm/sensor -m "{\"device_id\":1,\"temp\":35,\"hum
 ```
 
 ## API
+![Swagger 화면](docs/swagger.png)
 
 | 메서드 | 경로 | 설명 |
 |---|---|---|
