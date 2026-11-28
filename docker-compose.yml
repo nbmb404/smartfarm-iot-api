@@ -1,0 +1,44 @@
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+      - mqtt
+    environment:
+      - DATABASE_URL=postgresql://postgres:1234@db:5432/smartfarm
+
+  db:
+    image: postgres:15
+    ports:
+      - "5433:5432"
+    environment:
+      - POSTGRES_PASSWORD=1234
+      - POSTGRES_DB=smartfarm
+    volumes:
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+      - postgres_data:/var/lib/postgresql/data
+
+  mqtt:
+    image: eclipse-mosquitto
+    ports:
+      - "1883:1883"
+    volumes:
+      - ./mosquitto.conf:/mosquitto/config/mosquitto.conf
+
+
+  mqtt_client:
+    build: .
+    command: ["python", "-u", "mqtt_client.py"]
+    depends_on:
+      - db
+      - mqtt
+    environment:
+      - DATABASE_URL=postgresql://postgres:1234@db:5432/smartfarm
+      - MQTT_HOST=mqtt
+    restart: on-failure
+
+
+volumes:
+  postgres_data:
