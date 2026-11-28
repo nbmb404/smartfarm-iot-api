@@ -67,7 +67,3 @@ mosquitto_pub -h localhost -t farm/sensor -m "{\"device_id\":1,\"temp\":35,\"hum
 - **컨테이너 안의 `localhost`**: 컨테이너 안에서 `localhost`는 자기 자신이라 DB와 브로커를 찾지 못했습니다. 서비스 이름(`db`, `mqtt`)을 환경변수로 넘기게 바꿨습니다.
 - **`init.sql`은 처음 한 번만 실행**: 이미 만든 DB에는 새 테이블이 안 생겨서, `migrate_day6.sql`로 따로 반영했습니다.
 - **조용히 사라지는 DB 에러**: `try/finally`만 쓰면 에러가 묻혀서, `except`로 로그를 남기게 했습니다.
-
-## 아쉬운 점
-
-- `POST /threshold`는 API 메모리의 값만 바꾸고, 알림을 판정하는 `mqtt_client.py`에는 아직 연결하지 못했습니다. 개선할 예정입니다.
